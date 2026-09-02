@@ -924,6 +924,104 @@ img { max-width: 100%; display: block; }
 .footer-bottom a:hover { color: var(--bg-main); }
 
 /* =========================================================
+   WORKSHOP — Paint Your Inner Canvas (aktuell, zeitlich begrenzt)
+   ========================================================= */
+.workshop-section {
+  padding: 7rem 0;
+  border-top: 1px solid var(--line);
+  background: var(--bg-card);
+}
+.workshop-section .container {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: 5rem;
+  align-items: center;
+}
+@media (max-width: 900px) {
+  .workshop-section .container { grid-template-columns: 1fr; gap: 2.5rem; }
+  .workshop-section { padding: 4rem 0; }
+}
+.workshop-image {
+  aspect-ratio: 3/4;
+  background-image: url('assets/workshop-sina.jpg');
+  background-size: cover;
+  background-position: center 25%;
+}
+.workshop-text .overline {
+  font-family: var(--font-body);
+  font-size: 0.65rem;
+  font-weight: 500;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: var(--accent-dark);
+  margin-bottom: 1.4rem;
+}
+.workshop-text h3 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(2rem, 3.5vw, 2.8rem);
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+  margin-bottom: 0.8rem;
+}
+.workshop-text h3 em {
+  font-style: italic;
+  font-weight: 300;
+  color: var(--accent-dark);
+}
+.workshop-text .subline {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 300;
+  font-size: 1.3rem;
+  color: var(--text-muted);
+  margin-bottom: 2.2rem;
+  line-height: 1.5;
+}
+.workshop-text p {
+  font-family: var(--font-body);
+  font-weight: 300;
+  font-size: 1.02rem;
+  line-height: 1.75;
+  color: var(--text);
+  margin-bottom: 1.2rem;
+  max-width: 56ch;
+}
+.workshop-bonus {
+  background: var(--bg-soft);
+  border-left: 3px solid var(--accent-dark);
+  padding: 1.3rem 1.6rem;
+  margin: 2rem 0 0;
+  font-family: var(--font-body);
+  font-weight: 300;
+  font-size: 0.95rem;
+  line-height: 1.65;
+  color: var(--text);
+  max-width: 56ch;
+}
+.workshop-bonus strong {
+  font-weight: 500;
+}
+.workshop-btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  margin-top: 2.2rem;
+}
+.workshop-meta {
+  font-family: var(--font-body);
+  font-size: 0.7rem;
+  font-weight: 400;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--line);
+  max-width: 56ch;
+}
+
+/* =========================================================
    PRINT
    ========================================================= */
 @media print {
@@ -1087,6 +1185,37 @@ img { max-width: 100%; display: block; }
     <p>Zusätzlich habe ich die Ausbildung zur <strong>Systemischen Coach</strong> gemacht. Diese Perspektive erlaubt mir, dich ganzheitlich und wertschätzend zu begleiten.</p>
 
     <p>All dieses Wissen fließt in meine Arbeit ein. Ich möchte dich dabei unterstützen, neue Klarheit zu finden, Stress abzubauen und deinen ganz persönlichen Weg zu gehen. Ich freue mich, dich auf diesem Stück zu begleiten — mit offenem Ohr, mit Zeit, und mit dem Vertrauen, dass du selbst weißt, was dir guttut.</p>
+  </div>
+</section>
+
+<!-- =========================================================
+     WORKSHOP — Paint Your Inner Canvas (zeitlich begrenzt)
+     ========================================================= -->
+<section class="workshop-section" id="workshop">
+  <div class="container">
+    <div class="workshop-image" aria-label="Sina Valkonen beim Malen im Atelier"></div>
+    <div class="workshop-text">
+      <div class="overline">Aktuell · ab 20. September 2026</div>
+      <h3>Paint Your <em>Inner Canvas</em></h3>
+      <p class="subline">Ein Abend, an dem du bei dir ankommst.</p>
+
+      <p>Zusammen mit <strong>Die Entkorkte Kunst</strong> in Frankfurt gebe ich einen Abend, der Coaching und Malen verbindet. Wir starten mit einer kurzen Einführung in Stress und Resilienz — und einer geführten Visualisierung an einen inneren Ort, der nur dir gehört. Was du dort siehst, malst du. Intuitiv, in Farbe, Form, Stimmung.</p>
+
+      <p>Am Ende hast du zwei Dinge: dein Bild. Und eine Technik, die dich später allein durch den Blick darauf wieder dorthin zurückbringt. Auch an einem stressigen Mittwochmorgen.</p>
+
+      <p>Ca. 2 Stunden. Alle Malmaterialien, Weinbegleitung oder alkoholfreie Alternative inklusive. Für alle, die neugierig sind, was passiert, wenn sie sich für ein paar Stunden nicht beweisen müssen.</p>
+
+      <div class="workshop-bonus">
+        <strong>10 % auf ein 1:1-Coaching bei mir</strong> — für alle Teilnehmerinnen des Workshops. Falls du den Ort, den du an diesem Abend gefunden hast, weiter erkunden möchtest.
+      </div>
+
+      <div class="workshop-btn-row">
+        <a href="https://www.entkorktekunst.de/events/paint-your-inner-canvas-frankfurt/" class="btn" target="_blank" rel="noopener">Ticket sichern →</a>
+        <a href="https://www.entkorktekunst.de/" class="btn-ghost" target="_blank" rel="noopener">Die Entkorkte Kunst →</a>
+      </div>
+
+      <div class="workshop-meta">Frankfurt · in Kooperation mit Die Entkorkte Kunst</div>
+    </div>
   </div>
 </section>
 
