@@ -933,7 +933,7 @@ img { max-width: 100%; display: block; }
 }
 .sea-section .container {
   display: grid;
-  grid-template-columns: 1.2fr 0.8fr;
+  grid-template-columns: 0.9fr 1.1fr;
   gap: 5rem;
   align-items: center;
 }
@@ -946,6 +946,12 @@ img { max-width: 100%; display: block; }
   background-image: url('assets/sea-studio.jpg');
   background-size: cover;
   background-position: center;
+}
+@media (min-width: 901px) {
+  .sea-image {
+    transform: scale(1.1);
+    transform-origin: center bottom;
+  }
 }
 .sea-text .overline {
   font-family: var(--font-body);
@@ -1003,7 +1009,15 @@ img { max-width: 100%; display: block; }
   max-width: 56ch;
 }
 .sea-event strong {
+  font-family: var(--font-display);
+  font-style: italic;
   font-weight: 500;
+  color: #6D0233;
+}
+.sea-event .event-date {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 400;
   color: #6D0233;
 }
 .sea-btn-row {
@@ -1208,7 +1222,7 @@ img { max-width: 100%; display: block; }
       <p>Drei Stimmen. Ein Studio. Frankfurt.</p>
 
       <div class="sea-event">
-        <strong>(K)ein Plan, kein Kind, kein Frieden</strong> — unser gemeinsamer Abend über das Chaos im Kinderwunsch und das, was wieder Boden unter die Füße bringt. Mi, 27. Januar 2027 · 18:30 · Entkorkte Kunst, Frankfurt-Ginnheim.
+        <strong>(K)ein Plan, kein Kind, kein Frieden</strong> — unser gemeinsamer Abend über das Chaos im Kinderwunsch und das, was wieder Boden unter die Füße bringt. <em class="event-date">Mi, 27. Januar 2027 · 18:30 Uhr</em> · Entkorkte Kunst, Frankfurt-Ginnheim.
       </div>
 
       <div class="sea-btn-row">
