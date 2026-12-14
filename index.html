@@ -933,7 +933,7 @@ img { max-width: 100%; display: block; }
 }
 .sea-section .container {
   display: grid;
-  grid-template-columns: 0.9fr 1.1fr;
+  grid-template-columns: 1.2fr 0.8fr;
   gap: 5rem;
   align-items: center;
 }
@@ -977,6 +977,10 @@ img { max-width: 100%; display: block; }
   color: var(--text-muted);
   margin-bottom: 2.2rem;
   line-height: 1.5;
+}
+.sea-text .subline .brk { display: none; }
+@media (min-width: 901px) {
+  .sea-text .subline .brk { display: inline; }
 }
 .sea-text p {
   font-family: var(--font-body);
@@ -1197,7 +1201,7 @@ img { max-width: 100%; display: block; }
     <div class="sea-text">
       <div class="overline">Aktuell · Mi 27. Januar 2027</div>
       <h3>SEA <em>Studio</em></h3>
-      <p class="subline">Frauengesundheit verdient mehr <em>Aufmerksamkeit</em>, mehr <em>Wissen</em> und <em>weniger Tabus</em>.</p>
+      <p class="subline">Frauengesundheit verdient mehr <em>Aufmerksamkeit</em>,<br class="brk"> mehr <em>Wissen</em> und <em>weniger Tabus</em>.</p>
 
       <p><strong>SEA Studio</strong> ist mein Kollektiv neben SISU — zusammen mit <strong>Elvira Özüpekce</strong> und <strong>Anna Gustav</strong>. Drei Frauen mit unterschiedlichen Hintergründen, aber derselben Überzeugung: Themen, die Frauen belasten, verdienen mehr als schnelle Ratschläge oder wohlklingende Phrasen. Sie verdienen einen Raum, in dem sie ernst genommen, eingeordnet und gemeinsam betrachtet werden — mit Wissen, mit Wärme und mit Ehrlichkeit.</p>
 
