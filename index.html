@@ -924,6 +924,86 @@ img { max-width: 100%; display: block; }
 .footer-bottom a:hover { color: var(--bg-main); }
 
 /* =========================================================
+   AUS- & WEITERBILDUNGEN — Laufband
+   ========================================================= */
+.qual-section {
+  padding: 0 0 4rem;
+  text-align: center;
+  overflow: hidden;
+}
+.qual-section .label-eyebrow {
+  font-family: var(--font-body);
+  font-size: 0.65rem;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+.qual-band {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  padding: 8px 0;
+  margin-top: 2rem;
+}
+.qual-band::before,
+.qual-band::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 90px;
+  z-index: 3;
+  pointer-events: none;
+}
+.qual-band::before { left: 0; background: linear-gradient(90deg, var(--bg-main), transparent); }
+.qual-band::after { right: 0; background: linear-gradient(270deg, var(--bg-main), transparent); }
+/* 4 gleiche Gruppen, Verschiebung um genau eine: nahtlose Schleife im Tempo von kiwucoaching.de */
+.qual-track {
+  display: flex;
+  width: max-content;
+  animation: qual-scroll 64s linear infinite;
+}
+.qual-band:hover .qual-track { animation-play-state: paused; }
+@keyframes qual-scroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-25%); }
+}
+.qual-group { display: flex; flex-shrink: 0; }
+.qual-seal {
+  flex: none;
+  width: 168px;
+  padding: 8px 6px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  text-decoration: none;
+  color: var(--text);
+}
+.qual-seal .ring {
+  width: 112px;
+  height: 112px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(35, 35, 35, 0.1);
+  background: #fff;
+  overflow: hidden;
+  transition: transform 0.28s, box-shadow 0.28s;
+}
+.qual-seal:hover .ring {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 36px -20px rgba(35, 35, 35, 0.4);
+}
+.qual-seal .ring img { width: 100%; height: 100%; object-fit: cover; }
+.qual-seal .name {
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.35;
+  margin-top: 11px;
+  max-width: 150px;
+}
+
+/* =========================================================
    KIWU COACHING — 8-Wochen-Kurs
    ========================================================= */
 .kiwu-section {
@@ -1247,6 +1327,14 @@ img { max-width: 100%; display: block; }
 </section>
 
 <!-- =========================================================
+     AUS- & WEITERBILDUNGEN — Laufband
+     ========================================================= -->
+<section class="qual-section" id="weiterbildungen">
+  <div class="label-eyebrow">Aus- &amp; Weiterbildungen</div>
+  <div class="qual-band"><div class="qual-track" id="qual-track"></div></div>
+</section>
+
+<!-- =========================================================
      KIWU COACHING — 8-Wochen-Kurs
      ========================================================= -->
 <section class="kiwu-section" id="kinderwunsch">
@@ -1437,6 +1525,30 @@ img { max-width: 100%; display: block; }
     </div>
   </div>
 </footer>
+
+<script>
+(function () {
+  var seals = [
+    { logo: 'zpp.png', title: 'ZPP-zertifizierter §20-Kurs', inst: 'Zentrale Prüfstelle Prävention', url: 'https://www.zentrale-pruefstelle-praevention.de/' },
+    { logo: 'dhgs.png', title: 'B.Sc. Life Coaching', inst: 'DHGS Berlin', url: 'https://www.dhgs-hochschule.de/' },
+    { logo: 'coachingbande.png', title: 'Zertifizierte Systemische Coach', inst: 'Coachingbande', url: 'https://www.coachingbande.de/' },
+    { logo: 'nlp.png', title: 'NLP Practitioner', inst: 'Society of NLP', url: 'https://www.nlp.de/' },
+    { logo: 'yogalizenz.png', title: 'Trainerin Stress- &amp; Burnoutprävention', inst: 'Yoga Lizenz', url: 'https://yogalizenz.de/' },
+    { logo: 'mhfa.png', title: 'MHFA Ersthelferin psych. Gesundheit', inst: 'MHFA Ersthelfer', url: 'https://www.mhfa-ersthelfer.de/de/' },
+    { logo: 'ist.png', title: 'Schlafcoach', inst: 'IST-Studieninstitut', url: 'https://www.ist.de/' },
+    { logo: 'stacysims.png', title: 'Menopause 2.0', inst: 'Dr. Stacy Sims', url: 'https://www.drstacysims.com/' },
+    { logo: 'sisu-mark-rose.svg', title: 'SISU · Fertility &amp; Mental Health', inst: 'SISU', url: 'https://sisu-coaching.de' }
+  ];
+  function group(isCopy) {
+    return '<div class="qual-group"' + (isCopy ? ' aria-hidden="true"' : '') + '>' + seals.map(function (s) {
+      return '<a class="qual-seal" href="' + s.url + '" target="_blank" rel="noopener noreferrer" title="' + s.inst + ' — Website öffnen"' + (isCopy ? ' tabindex="-1"' : '') + '>' +
+        '<span class="ring"><img src="assets/logos/' + s.logo + '" alt="' + s.inst + '"></span>' +
+        '<span class="name">' + s.title + '</span></a>';
+    }).join('') + '</div>';
+  }
+  document.getElementById('qual-track').innerHTML = group(false) + group(true) + group(true) + group(true);
+})();
+</script>
 
 </body>
 </html>
